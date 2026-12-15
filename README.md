@@ -1,6 +1,32 @@
 # ubuntu-cheat-sheet
 Ubuntu Cheat Sheet with the most needed stuff..
 
+
+
+
+<br><br>
+
+---
+
+# Task bar
+
+# From left to button
+
+```
+gsettings set org.gnome.shell.extensions.dash-to-dock dock-position BOTTOM
+gsettings set org.gnome.shell.extensions.dash-to-dock show-apps-at-top true
+```
+
+
+
+
+
+<br><br>
+
+---
+
+
+
 # USB
 
 ## Bootable
