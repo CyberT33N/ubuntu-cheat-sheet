@@ -2,6 +2,18 @@
 Ubuntu Cheat Sheet with the most needed stuff..
 
 
+# IO Usage
+
+## Change process to very low
+
+```
+pgrep -f '/usr/share/code/code' | while read -r pid; do
+    sudo ionice -c 3 -p "$pid"
+done
+```
+
+
+-------------------
 
 
 <br><br>
