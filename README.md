@@ -12,6 +12,14 @@ pgrep -f '/usr/share/code/code' | while read -r pid; do
 done
 ```
 
+hig
+
+```
+pgrep -f '/usr/share/code/code' | while read -r pid; do
+    sudo ionice -c 2 -n 0 -p "$pid"
+done
+```
+
 
 -------------------
 
