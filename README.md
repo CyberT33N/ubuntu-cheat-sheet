@@ -17,7 +17,8 @@ gsettings set org.gnome.shell.extensions.dash-to-dock dock-position BOTTOM
 gsettings set org.gnome.shell.extensions.dash-to-dock show-apps-at-top true
 ```
 
-
+## Extensions
+https://extensions.gnome.org/extension/1160/dash-to-panel/
 
 
 
