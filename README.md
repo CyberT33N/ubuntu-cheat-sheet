@@ -4,11 +4,11 @@ Ubuntu Cheat Sheet with the most needed stuff..
 
 # IO Usage
 
-## Change process to very low
+## Change process to low
 
 ```
 pgrep -f '/usr/share/code/code' | while read -r pid; do
-    sudo ionice -c 3 -p "$pid"
+    sudo ionice -c 2 -n 7 -p "$pid"
 done
 ```
 
