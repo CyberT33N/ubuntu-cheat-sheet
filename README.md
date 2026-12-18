@@ -7,17 +7,47 @@ Ubuntu Cheat Sheet with the most needed stuff..
 ## Change process to low
 
 ```
-pgrep -f '/usr/share/code/code' | while read -r pid; do
-    sudo ionice -c 2 -n 7 -p "$pid"
-done
+pids=$(pgrep -f 'firefox')
+
+if [ -z "$pids" ]; then
+    echo "❌ Keine Firefox-Prozesse gefunden."
+else
+    count=$(echo "$pids" | wc -l)
+    echo "✅ $count Firefox-Prozess(e) gefunden."
+
+    while read -r pid; do
+        if sudo ionice -c 3 -p "$pid"; then
+            echo "✅ PID $pid: I/O-Priorität auf IDLE gesetzt."
+        else
+            echo "❌ PID $pid: Fehler."
+        fi
+    done <<< "$pids"
+
+    echo "🏁 Fertig."
+fi
 ```
 
-hig
+to highest
 
 ```
-pgrep -f '/usr/share/code/code' | while read -r pid; do
-    sudo ionice -c 2 -n 0 -p "$pid"
-done
+pids=$(pgrep -f '/usr/share/code/code' | grep -v "^$$")
+
+if [ -z "$pids" ]; then
+    echo "❌ Keine VS-Code-Prozesse gefunden."
+else
+    count=$(echo "$pids" | wc -l)
+    echo "✅ $count VS-Code-Prozess(e) gefunden."
+
+    while read -r pid; do
+        if sudo ionice -c 2 -n 0 -p "$pid"; then
+            echo "✅ PID $pid: I/O-Priorität auf Best Effort 0 gesetzt."
+        else
+            echo "❌ PID $pid: Fehler beim Setzen der I/O-Priorität."
+        fi
+    done <<< "$pids"
+
+    echo "🏁 Fertig."
+fi
 ```
 
 
